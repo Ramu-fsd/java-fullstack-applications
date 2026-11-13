@@ -1,0 +1,37 @@
+{
+  "realm": "portfolio",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {"name": "REPORT_READER"},
+      {"name": "ADMIN"}
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "portfolio-demo",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"]
+    }
+  ],
+  "users": [
+    {
+      "username": "report.user",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{"type": "password", "value": "ChangeMe-Reader-123!", "temporary": false}],
+      "realmRoles": ["REPORT_READER"]
+    },
+    {
+      "username": "admin.user",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{"type": "password", "value": "ChangeMe-Admin-123!", "temporary": false}],
+      "realmRoles": ["REPORT_READER", "ADMIN"]
+    }
+  ]
+}
