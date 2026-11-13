@@ -1,0 +1,14 @@
+**/target/
+**/node_modules/
+**/dist/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl
+.env
+.env.*
+!.env.example
+kubeconfig
+*.pem
+*.key

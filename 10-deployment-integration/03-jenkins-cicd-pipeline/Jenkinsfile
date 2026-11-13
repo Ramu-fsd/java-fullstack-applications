@@ -1,0 +1,66 @@
+pipeline {
+  agent any
+  options {
+    timestamps()
+    disableConcurrentBuilds()
+    buildDiscarder(logRotator(numToKeepStr: '20'))
+  }
+  parameters {
+    choice(name: 'DEPLOY_ENV', choices: ['dev', 'qa'], description: 'Target non-production environment')
+    booleanParam(name: 'DEPLOY', defaultValue: false, description: 'Deploy after successful image publication')
+  }
+  environment {
+    REGISTRY = 'ghcr.io'
+    IMAGE_NAME = 'your-org/portfolio-api'
+    IMAGE_TAG = "${BUILD_NUMBER}"
+  }
+  stages {
+    stage('Checkout') {
+      steps { checkout scm }
+    }
+    stage('Backend Test') {
+      steps { dir('backend') { sh 'mvn -B clean verify' } }
+    }
+    stage('Frontend Quality') {
+      steps {
+        dir('frontend') {
+          sh 'npm ci'
+          sh 'npm run build'
+        }
+      }
+    }
+    stage('Build Image') {
+      steps {
+        sh 'docker build -t $REGISTRY/$IMAGE_NAME:$IMAGE_TAG backend'
+      }
+    }
+    stage('Image Scan') {
+      steps {
+        echo 'Integrate approved image scanner here (for example, Trivy) and fail on policy violations.'
+      }
+    }
+    stage('Push Image') {
+      when { branch 'main' }
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'container-registry', usernameVariable: 'REG_USER', passwordVariable: 'REG_PASS')]) {
+          sh 'echo "$REG_PASS" | docker login "$REGISTRY" -u "$REG_USER" --password-stdin'
+          sh 'docker push $REGISTRY/$IMAGE_NAME:$IMAGE_TAG'
+          sh 'docker logout "$REGISTRY"'
+        }
+      }
+    }
+    stage('Deploy') {
+      when { expression { return params.DEPLOY && env.BRANCH_NAME == 'main' } }
+      steps {
+        echo "Deploy immutable image ${REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG} to ${params.DEPLOY_ENV}"
+        sh 'kubectl -n portfolio-app set image deployment/portfolio-api api=$REGISTRY/$IMAGE_NAME:$IMAGE_TAG'
+        sh 'kubectl -n portfolio-app rollout status deployment/portfolio-api --timeout=180s'
+      }
+    }
+  }
+  post {
+    always { junit allowEmptyResults: true, testResults: 'backend/target/surefire-reports/*.xml' }
+    success { echo 'Pipeline completed.' }
+    failure { echo 'Pipeline failed. Review stage logs and test reports.' }
+  }
+}

@@ -1,0 +1,14 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: portfolio-api
+  namespace: portfolio-app
+spec:
+  to:
+    kind: Service
+    name: portfolio-api
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
