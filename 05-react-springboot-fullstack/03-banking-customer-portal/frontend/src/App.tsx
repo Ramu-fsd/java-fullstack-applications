@@ -1,0 +1,12 @@
+import {useEffect,useState} from 'react';
+import {request} from './api/client';
+type Account={id:number;accountNumber:string;accountHolder:string;currency:string;availableBalance:number};
+type Tx={id:number;reference:string;description:string;amount:number;direction:string;occurredAt:string};
+export default function App(){
+  const [accounts,setAccounts]=useState<Account[]>([]),[selected,setSelected]=useState<number|null>(null),[tx,setTx]=useState<Tx[]>([]),[error,setError]=useState('');
+  useEffect(()=>{void(async()=>{try{const data=await request<Account[]>('/api/v1/accounts');setAccounts(data);if(data.length){setSelected(data[0].id);setTx(await request<Tx[]>(`/api/v1/accounts/${data[0].id}/transactions`))}}catch(e){setError(e instanceof Error?e.message:'API error')}})()},[]);
+  async function choose(id:number){setSelected(id);try{setTx(await request<Tx[]>(`/api/v1/accounts/${id}/transactions`));setError('')}catch(e){setError(e instanceof Error?e.message:'Load failed')}}
+  const active=accounts.find(a=>a.id===selected);
+  const money=(v:number,c:string)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:c}).format(v);
+  return <main className="shell"><header className="header"><div><div className="eyebrow">Full-stack portfolio · 03</div><h1>Customer Banking Portal</h1><p className="muted">Synthetic account summary and transaction history.</p></div><div className="panel"><span className="muted">Accounts</span><div className="stat">{accounts.length}</div></div></header>{error&&<p className="error">{error}</p>}<section className="grid"><section className="panel"><h2>My accounts</h2><div className="list">{accounts.map(a=><button key={a.id} className={selected===a.id?'':'secondary'} onClick={()=>void choose(a.id)}>{a.accountNumber}</button>)}</div></section><section className="panel">{active&&<><span className="muted">Available balance · {active.currency}</span><div className="stat">{money(active.availableBalance,active.currency)}</div><p className="muted">{active.accountHolder} · {active.accountNumber}</p></>}<h2>Recent transactions</h2>{tx.length===0?<p className="empty">No transactions.</p>:<div className="list">{tx.map(t=><article className="item" key={t.id}><div><strong>{t.description}</strong><span className="muted">{t.reference} · {new Date(t.occurredAt).toLocaleDateString()}</span></div><strong>{t.direction==='CREDIT'?'+':'−'}{money(t.amount,active?.currency??'INR')}</strong></article>)}</div>}</section></section><p className="muted">Read-only synthetic demo. No real banking actions are supported.</p></main>
+}

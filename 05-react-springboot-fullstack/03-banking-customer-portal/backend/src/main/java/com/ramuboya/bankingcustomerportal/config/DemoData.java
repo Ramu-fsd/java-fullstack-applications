@@ -1,0 +1,5 @@
+package com.ramuboya.bankingcustomerportal.config;
+import com.ramuboya.bankingcustomerportal.account.*;import com.ramuboya.bankingcustomerportal.transaction.*;import org.springframework.boot.CommandLineRunner;import org.springframework.context.annotation.*;import java.math.BigDecimal;import java.time.Instant;
+@Configuration public class DemoData {
+  @Bean CommandLineRunner seed(BankAccountRepository a,AccountTransactionRepository t) {return args -> {if(a.count()==0){BankAccount first=a.save(new BankAccount("XXXX-1001","Alex Morgan","INR",new BigDecimal("84500.75")));BankAccount second=a.save(new BankAccount("XXXX-1002","Alex Morgan","INR",new BigDecimal("12600.00")));t.save(new AccountTransaction(first.getId(),"TXN-9001","Salary credit",new BigDecimal("95000.00"),"CREDIT",Instant.now().minusSeconds(86400)));t.save(new AccountTransaction(first.getId(),"TXN-9002","Utility bill",new BigDecimal("2400.00"),"DEBIT",Instant.now().minusSeconds(43200)));t.save(new AccountTransaction(second.getId(),"TXN-9010","Interest credit",new BigDecimal("120.00"),"CREDIT",Instant.now().minusSeconds(3600)));};}
+}

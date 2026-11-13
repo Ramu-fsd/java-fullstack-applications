@@ -1,0 +1,8 @@
+flowchart LR
+  U[User / Browser] --> UI[React + TypeScript]
+  UI --> API[Frontend API Client]
+  API -->|REST / JSON| C[Spring MVC Controller]
+  C --> S[Application Service]
+  S --> R[Spring Data JPA]
+  R --> DB[(H2 / PostgreSQL)]
+  DB --> R --> S --> C --> API --> UI
