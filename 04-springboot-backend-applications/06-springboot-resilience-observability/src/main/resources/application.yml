@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: 06-springboot-resilience-observability
+server:
+  port: 8080
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus

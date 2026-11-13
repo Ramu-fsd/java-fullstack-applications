@@ -1,0 +1,7 @@
+flowchart LR
+  C[API Client] -->|HTTPS REST| W[Spring MVC Controller]
+  W --> V[Validation / DTO Mapping]
+  V --> S[Application Service]
+  S --> R[Spring Data Repository]
+  R --> DB[(H2 / PostgreSQL)]
+  T[Automated Tests] -. verifies .-> S
