@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f3f6fb; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+.container { width: min(1080px, calc(100% - 32px)); margin: 40px auto; }
+.page-header, .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.page-header { margin-bottom: 24px; }
+h1 { margin: 4px 0; font-size: clamp(28px, 4vw, 38px); }
+h2 { margin: 0 0 16px; font-size: 19px; }
+p { margin: 6px 0; }
+.eyebrow { color: #5267a5; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.muted, footer { color: #68738a; font-size: 13px; }
+.tag { background: #e7edff; color: #344c99; border-radius: 20px; padding: 8px 12px; font-size: 12px; }
+.panel { background: white; border: 1px solid #e3e8f0; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px #26395b0a; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+label { display: grid; gap: 7px; color: #46516a; font-size: 13px; font-weight: 600; }
+input, select { width: 100%; border: 1px solid #ccd4e1; border-radius: 8px; padding: 10px 12px; background: white; color: #172033; }
+input:focus, select:focus { outline: 2px solid #9db2ff; border-color: #627bd0; }
+button { border: 0; border-radius: 8px; padding: 10px 15px; background: #304b9b; color: white; cursor: pointer; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.form-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; }
+.error { color: #a52b36; font-size: 13px; }
+.search { display: flex; gap: 8px; width: min(380px, 100%); }
+.table-wrap { overflow-x: auto; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+th, td { padding: 13px 12px; border-bottom: 1px solid #edf0f5; }
+th { color: #68738a; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.state { border: 1px dashed #d6ddea; border-radius: 10px; padding: 28px; margin-top: 18px; text-align: center; }
+.state h2 { margin-bottom: 6px; }
+.pagination { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 20px; font-size: 13px; }
+footer { padding: 10px 2px; }
+@media (max-width: 650px) { .form-grid { grid-template-columns: 1fr; } .page-header, .section-heading { align-items: flex-start; flex-direction: column; } .search { width: 100%; } .panel { padding: 18px; } }

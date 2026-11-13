@@ -1,0 +1,13 @@
+flowchart LR
+    U[User] --> UI[React or Angular UI]
+    UI --> F[Feature component or page]
+    F --> S[Feature API service]
+    S --> X[Shared HTTP client or HttpClient]
+    X -->|HTTPS + credential when required| API[Spring Boot REST API]
+    API --> SEC[Spring Security]
+    SEC --> APP[Application service]
+    APP --> DB[(Database)]
+    API -->|JSON or Problem Details| X
+    X --> S
+    S --> F
+    F --> UI
