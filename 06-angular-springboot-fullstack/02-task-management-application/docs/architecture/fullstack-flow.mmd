@@ -1,0 +1,8 @@
+flowchart LR
+  U[User / Browser] --> UI[Angular Standalone UI]
+  UI --> AS[Angular API Service]
+  AS -->|HttpClient / JSON| C[Spring MVC Controller]
+  C --> S[Application Service]
+  S --> R[Spring Data JPA]
+  R --> DB[(H2 / PostgreSQL)]
+  DB --> R --> S --> C --> AS --> UI
