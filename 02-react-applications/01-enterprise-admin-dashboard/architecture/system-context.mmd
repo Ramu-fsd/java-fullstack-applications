@@ -1,0 +1,8 @@
+flowchart LR
+  U[User / Browser] --> CDN[Static hosting / CDN]
+  CDN --> UI[React + TypeScript SPA]
+  UI --> API[Typed API client]
+  API -. future integration .-> GW[API Gateway]
+  GW --> BE[Spring Boot services]
+  BE --> IDP[Identity / authorization]
+  BE --> DB[(Domain database)]
