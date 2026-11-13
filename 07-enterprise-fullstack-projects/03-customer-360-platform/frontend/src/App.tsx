@@ -1,0 +1,14 @@
+import { useEffect, useState } from 'react';
+const API=import.meta.env.VITE_API_BASE_URL||'http://localhost:8082/api';
+type Customer={id:number;firstName:string;lastName:string;email:string;segment:string;status:string;createdAt:string};
+export default function App(){
+ const [customers,setCustomers]=useState<Customer[]>([]);const [selected,setSelected]=useState<Customer|null>(null);const [q,setQ]=useState('');const [error,setError]=useState('');
+ async function load(term=''){try{const r=await fetch(`${API}/customers?q=${encodeURIComponent(term)}`);if(!r.ok)throw new Error('Unable to load customers');setCustomers(await r.json());}catch(e){setError(e instanceof Error?e.message:'Request failed');}}
+ useEffect(()=>{load();},[]);
+ const premium=customers.filter(c=>c.segment==='PREMIUM').length;
+ return <main className="shell"><header className="top"><div><div className="eyebrow">Enterprise portfolio · Customer intelligence</div><h1>Customer 360</h1><p className="muted">Unified customer directory and profile overview</p></div><span className="tag">Synthetic demo data</span></header>
+ <section className="grid"><div className="card"><div className="muted">Customers in result</div><div className="metric">{customers.length}</div></div><div className="card"><div className="muted">Premium segment</div><div className="metric">{premium}</div></div><div className="card"><div className="muted">Active customers</div><div className="metric">{customers.filter(c=>c.status==='ACTIVE').length}</div></div></section>
+ <section className="panel"><div className="toolbar"><h2>Customer directory</h2><div className="toolbar"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Name or email"/><button onClick={()=>load(q)}>Search</button><button onClick={()=>{setQ('');load();}}>Clear</button></div></div>{error&&<p className="error">{error}</p>}<table><thead><tr><th>Customer</th><th>Email</th><th>Segment</th><th>Status</th><th>Profile</th></tr></thead><tbody>{customers.map(c=><tr key={c.id}><td>{c.firstName} {c.lastName}</td><td>{c.email}</td><td><span className="tag">{c.segment}</span></td><td>{c.status}</td><td><button onClick={()=>setSelected(c)}>View</button></td></tr>)}</tbody></table></section>
+ {selected&&<section className="panel"><div className="toolbar"><h2>Customer profile</h2><button onClick={()=>setSelected(null)}>Close</button></div><div className="grid"><div><div className="muted">Full name</div><strong>{selected.firstName} {selected.lastName}</strong></div><div><div className="muted">Email</div><strong>{selected.email}</strong></div><div><div className="muted">Segment</div><strong>{selected.segment}</strong></div><div><div className="muted">Status</div><strong>{selected.status}</strong></div></div><p className="muted">This demo profile illustrates a unified read view. Additional account, product, interaction, and consent data can be composed from domain services.</p></section>}
+ </main>
+}
