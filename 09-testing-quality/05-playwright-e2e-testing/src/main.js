@@ -1,0 +1,2 @@
+const form=document.querySelector('#ticket-form');const subject=document.querySelector('#subject');const feedback=document.querySelector('#feedback');const list=document.querySelector('#tickets');let nextId=1;
+form.addEventListener('submit',event=>{event.preventDefault();const value=subject.value.trim();if(value.length<4){feedback.textContent='Subject must contain at least 4 characters';return;}const item=document.createElement('li');item.textContent=`REQ-${nextId++}: ${value}`;list.append(item);feedback.textContent='Request created successfully';subject.value='';});

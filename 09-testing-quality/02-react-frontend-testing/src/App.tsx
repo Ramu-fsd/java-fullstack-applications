@@ -1,0 +1,5 @@
+import {useMemo,useState} from 'react';
+type Employee={id:number;name:string;department:string};
+const initial:Employee[]=[{id:1,name:'Aarav Sharma',department:'Engineering'},{id:2,name:'Diya Reddy',department:'Finance'},{id:3,name:'Kabir Mehta',department:'Engineering'}];
+export function EmployeeDirectory(){const [query,setQuery]=useState('');const [employees]=useState(initial);const filtered=useMemo(()=>employees.filter(e=>e.name.toLowerCase().includes(query.toLowerCase())),[employees,query]);return <section><label htmlFor="employee-search">Search employees</label><input id="employee-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Enter a name"/><p role="status">{filtered.length} employees found</p><ul>{filtered.map(e=><li key={e.id}>{e.name} <span>({e.department})</span></li>)}</ul></section>}
+export default function App(){return <main><p className="eyebrow">QUALITY ENGINEERING · REACT</p><h1>Employee directory</h1><p>Try the search field. Tests assert accessible user-visible behavior.</p><EmployeeDirectory/></main>}

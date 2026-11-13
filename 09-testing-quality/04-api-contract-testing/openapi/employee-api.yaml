@@ -1,0 +1,54 @@
+openapi: 3.0.3
+info:
+  title: Employee Directory API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/employees:
+    get:
+      summary: List employees
+      responses:
+        '200':
+          description: Employee list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+    post:
+      summary: Create employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateEmployee'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '400':
+          description: Invalid request
+        '409':
+          description: Duplicate email
+components:
+  schemas:
+    CreateEmployee:
+      type: object
+      required: [name, email, salary]
+      properties:
+        name: {type: string, minLength: 1}
+        email: {type: string, format: email}
+        salary: {type: number, minimum: 0.01}
+    Employee:
+      allOf:
+        - $ref: '#/components/schemas/CreateEmployee'
+        - type: object
+          required: [id]
+          properties:
+            id: {type: integer, format: int64}
