@@ -1,0 +1,8 @@
+flowchart LR
+  U[User / Browser] --> CDN[Static hosting / CDN]
+  CDN --> NG[Angular standalone SPA]
+  NG --> S[Typed Angular services]
+  S -. future integration .-> GW[API Gateway]
+  GW --> API[Spring Boot REST APIs]
+  API --> IDP[Identity and authorization]
+  API --> DB[(Domain database)]

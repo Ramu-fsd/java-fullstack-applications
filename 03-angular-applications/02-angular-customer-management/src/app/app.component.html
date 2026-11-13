@@ -1,0 +1,43 @@
+<main class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">A</span><div><strong>Atlas Workspace</strong><small>ANGULAR PORTFOLIO</small></div></div>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      @for (tab of dashboard.tabs; track tab; let i = $index) {
+        <button type="button" class="nav-item" [class.active]="activeTab() === tab" (click)="selectTab(tab)">
+          <span class="nav-icon">{{ ['◫', '▤', '◷'][i % 3] }}</span>{{ tab }}
+        </button>
+      }
+    </nav>
+    <div class="sidebar-foot"><span class="avatar">RB</span><div><strong>Rama Boya</strong><small>Portfolio workspace</small></div></div>
+  </aside>
+  <section class="main-area">
+    <header class="topbar"><div><span class="eyebrow">{{ dashboard.title }} / WORKSPACE</span><h1>{{ dashboard.title }}</h1></div><div class="top-actions"><span class="environment">SYNTHETIC DATA</span><button class="icon-button" type="button" aria-label="Notifications" (click)="notice.set('You are all caught up.')">♧</button></div></header>
+    <div class="content">
+      <div class="welcome-row"><div><h2>{{ activeTab() }}</h2><p>{{ dashboard.description }}</p></div><button class="primary-button" type="button" (click)="showDemoAction()">＋ New action</button></div>
+      @if (notice()) { <div class="notice" role="status">{{ notice() }}<button type="button" aria-label="Dismiss" (click)="notice.set('')">×</button></div> }
+      <section class="metrics" aria-label="Key performance indicators">
+        @for (metric of dashboard.kpis; track metric.label; let i = $index) {
+          <article class="metric-card"><div class="metric-top"><span>{{ metric.label }}</span><span class="metric-symbol">{{ ['↗','◉','▦','◇'][i] }}</span></div><strong>{{ metric.value }}</strong><small>Illustrative metric</small></article>
+        }
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><div><h3>{{ activeTab() }} records</h3><p>Search and inspect the local sample data.</p></div><label class="search"><span>⌕</span><input #searchBox type="search" [value]="searchTerm()" (input)="updateSearch(searchBox.value)" placeholder="Search records..." /></label></div>
+        <div class="table-wrap"><table>
+          <thead><tr>@for (column of dashboard.columns; track column) { <th>{{ column }}</th> }</tr></thead>
+          <tbody>
+            @for (row of visibleRows(); track $index) {
+              <tr>@for (column of dashboard.columns; track column; let last = $last) {
+                <td>@if (last) { <span class="status" [ngClass]="'status-' + statusClass(row[column])">{{ row[column] }}</span> } @else { {{ row[column] }} }</td>
+              }</tr>
+            } @empty { <tr><td class="empty" [attr.colspan]="dashboard.columns.length">No records match your search.</td></tr> }
+          </tbody>
+        </table></div>
+        <div class="table-footer"><span>Showing {{ filteredRows().length ? ((currentPage() - 1) * pageSize + 1) : 0 }}–{{ Math.min(currentPage() * pageSize, filteredRows().length) }} of {{ filteredRows().length }} records</span>
+          <div class="pagination"><button type="button" [disabled]="currentPage() === 1" (click)="previousPage()">Previous</button><span>{{ currentPage() }} / {{ pageCount() }}</span><button type="button" [disabled]="currentPage() >= pageCount()" (click)="nextPage()">Next</button></div>
+        </div>
+      </section>
+      <footer>Angular standalone application · Synthetic data · Signals and built-in control flow</footer>
+    </div>
+  </section>
+</main>
